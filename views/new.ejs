@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Add Todo</title>
+
+<style>
+  body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 0;
+  }
+
+  .card {
+    background: #ffffff;
+    padding: 30px;
+    width: 350px;
+    border-radius: 10px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    text-align: center;
+  }
+
+  h2 {
+    margin-bottom: 20px;
+    color: #333;
+  }
+
+  input {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 15px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+    font-size: 14px;
+  }
+
+  input:focus {
+    outline: none;
+    border-color: #667eea;
+  }
+
+  button {
+    width: 100%;
+    padding: 10px;
+    border: none;
+    border-radius: 6px;
+    background: #28a745;
+    color: white;
+    font-size: 14px;
+    cursor: pointer;
+    transition: 0.3s;
+  }
+
+  button:hover {
+    background: #218838;
+  }
+
+  .back {
+    display: inline-block;
+    margin-top: 15px;
+    font-size: 14px;
+    text-decoration: none;
+    color: #555;
+  }
+
+  .back:hover {
+    color: #000;
+  }
+</style>
+</head>
+
+<body>
+
+<div class="card">
+  <h2>Add New Todo</h2>
+
+  <form action="/add" method="POST">
+    <input type="text" name="title" placeholder="Enter todo" required>
+    <button>Add</button>
+  </form>
+
+  <a href="/" class="back">⬅ Back</a>
+</div>
+
+</body>
+</html>

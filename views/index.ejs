@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Todo App</title>
+
+<style>
+  body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    min-height: 100vh;
+    margin: 0;
+    padding: 40px 0;
+  }
+
+  .container {
+    max-width: 420px;
+    margin: auto;
+    background: #fff;
+    padding: 25px;
+    border-radius: 14px;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.25);
+    animation: fadeIn 0.5s ease;
+  }
+
+  h1 {
+    text-align: center;
+    margin-bottom: 20px;
+  }
+
+  .add-btn {
+    display: block;
+    width: 100%;
+    text-align: center;
+    padding: 10px;
+    background: #28a745;
+    color: white;
+    text-decoration: none;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    transition: transform 0.2s;
+  }
+
+  .add-btn:hover {
+    transform: scale(1.03);
+  }
+
+  ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  li {
+    background: #f9f9f9;
+    padding: 12px;
+    margin-bottom: 10px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    transition: transform 0.2s, background 0.3s;
+  }
+
+  li:hover {
+    transform: scale(1.02);
+    background: #f1f1f1;
+  }
+
+  
+  .check-form {
+    margin: 0;
+  }
+
+  .check-form input {
+    appearance: none;
+    width: 18px;
+    height: 18px;
+    border: 2px solid #667eea;
+    border-radius: 4px;
+    cursor: pointer;
+    position: relative;
+  }
+
+  .check-form input:checked {
+    background: #667eea;
+  }
+
+  .check-form input:checked::after {
+    content: "✔";
+    color: white;
+    font-size: 12px;
+    position: absolute;
+    top: -2px;
+    left: 3px;
+  }
+
+  
+  .title {
+    flex: 1;
+    font-size: 15px;
+    position: relative;
+    transition: color 0.3s;
+  }
+
+  .title.completed {
+    color: #888;
+  }
+
+  .title.completed::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 50%;
+    width: 100%;
+    height: 2px;
+    background: #888;
+    animation: strike 0.3s ease forwards;
+  }
+
+  @keyframes strike {
+    from { width: 0; }
+    to { width: 100%; }
+  }
+
+  .actions a {
+    text-decoration: none;
+    font-size: 14px;
+    margin-left: 6px;
+  }
+
+  .edit { color: #007bff; }
+  .delete { color: #dc3545; }
+
+  .empty {
+    text-align: center;
+    color: #777;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+</style>
+</head>
+
+<body>
+
+<div class="container">
+  <h1>📝 My Todo List</h1>
+
+  <a href="/new" class="add-btn">➕ Add Todo</a>
+
+  <ul>
+    <% if (todo.length === 0) { %>
+      <li class="empty">No todos yet</li>
+    <% } %>
+
+    <% todo.forEach((item, index) => { %>
+      <li>
+        
+        <form action="/toggle/<%= index %>" method="GET" class="check-form">
+          <input
+            type="checkbox"
+            onchange="this.form.submit()"
+            <%= item.completed ? "checked" : "" %>
+          />
+        </form>
+
+        
+        <span class="title <%= item.completed ? 'completed' : '' %>">
+          <%= item.title %>
+        </span>
+
+       
+        <span class="actions">
+          <a href="/edit/<%= index %>" class="edit">✏️</a>
+          <a href="/delete/<%= index %>" class="delete">🗑️</a>
+        </span>
+      </li>
+    <% }) %>
+  </ul>
+</div>
+
+</body>
+</html>
